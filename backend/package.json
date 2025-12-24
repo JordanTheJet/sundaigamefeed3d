@@ -1,0 +1,20 @@
+{
+  "name": "microgame-feed-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "seed": "node --experimental-strip-types seed.ts",
+    "dev": "supabase start",
+    "db:migrate": "supabase db push",
+    "db:reset": "supabase db reset",
+    "deploy:functions": "supabase functions deploy",
+    "test:game": "node --experimental-strip-types scripts/test-game-generation.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.38.0"
+  },
+  "devDependencies": {
+    "supabase": "^1.226.4"
+  }
+}

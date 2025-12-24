@@ -1,0 +1,54 @@
+name: Angular build and test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install web lib deps
+        working-directory: ./renderers/lit
+        run: npm i
+
+      - name: Build web lib
+        working-directory: ./renderers/lit
+        run: npm run build
+
+      - name: Install top-level deps
+        working-directory: ./angular
+        run: npm i
+
+      - name: Install lib deps
+        working-directory: ./angular/projects/lib
+        run: npm i
+
+      - name: Build lib
+        working-directory: ./angular
+        run: npm run build lib
+
+      - name: Build contact sample
+        working-directory: ./angular
+        run: npm run build contact
+
+      - name: Build restaurant sample
+        working-directory: ./angular
+        run: npm run build restaurant
+
+      - name: Build Rizzchart sample
+        working-directory: ./angular
+        run: npm run build rizzcharts
+
+      - name: Build A2A chat canvas demo
+        working-directory: ./angular
+        run: npm run build a2a-chat-canvas-demo

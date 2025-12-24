@@ -1,0 +1,143 @@
+.creator-layout {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+}
+
+.creator-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--accent-secondary);
+}
+
+.creator-header h1 {
+  font-size: 1.25rem;
+}
+
+.back-btn {
+  background: transparent;
+  padding: 0.5rem;
+}
+
+.publish-btn {
+  background: var(--accent-primary);
+  padding: 0.5rem 1.5rem;
+}
+
+.creator-main {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.creator-left {
+  flex: 2;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--accent-secondary);
+}
+
+.creator-right {
+  flex: 1;
+  min-width: 300px;
+  overflow-y: auto;
+}
+
+/* Preview */
+.preview-container {
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--accent-secondary);
+}
+
+.preview-placeholder {
+  color: var(--text-secondary);
+}
+
+/* Code Editor */
+.code-editor-container {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.code-editor {
+  flex: 1;
+  resize: none;
+  font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+  font-size: 14px;
+  line-height: 1.5;
+  padding: 1rem;
+  border: none;
+  border-radius: 0;
+}
+
+.error-panel {
+  background: rgba(255, 107, 107, 0.1);
+  border-top: 1px solid var(--error);
+  padding: 0.5rem 1rem;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.error {
+  color: var(--error);
+  font-size: 0.875rem;
+  padding: 0.25rem 0;
+}
+
+/* Properties Panel */
+.properties-panel {
+  padding: 1rem;
+}
+
+.properties-panel h3 {
+  font-size: 1rem;
+  margin-bottom: 1rem;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.properties-panel label {
+  display: block;
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.properties-panel input,
+.properties-panel select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .creator-main {
+    flex-direction: column;
+  }
+
+  .creator-left {
+    border-right: none;
+    border-bottom: 1px solid var(--accent-secondary);
+  }
+
+  .creator-right {
+    min-width: unset;
+  }
+
+  .preview-container {
+    height: 200px;
+  }
+}
